@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-arabic: "IBM Plex Sans Arabic", "IBM Plex Mono", ui-sans-serif, sans-serif;
+}
+
+:root {
+  --canvas: #101312;
+  --surface: #171b18;
+  --raised: #1e2420;
+  --ink: #e8ede6;
+  --muted: #8c9a8f;
+  --line: #2a322c;
+  --amber: #ffb020;
+  --mint: #6fe3a6;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --canvas: #f2f4ef;
+  --surface: #ffffff;
+  --raised: #e9ece4;
+  --ink: #101312;
+  --muted: #5d6a60;
+  --line: #dbe1d6;
+  --amber: #a96b00;
+  --mint: #0f7a52;
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+[dir="rtl"] body {
+  font-family: var(--font-arabic);
+}
+
+.label {
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.clock {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+.cell {
+  height: 14px;
+  border-radius: 2px;
+  background: var(--raised);
+}
+
+.tap {
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.tap:hover {
+  transform: translateY(-1px);
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+input[type="range"] {
+  accent-color: var(--amber);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tap:hover {
+    transform: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
