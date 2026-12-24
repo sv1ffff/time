@@ -210,9 +210,9 @@ export default function App() {
                 aria-label={t('shift')}
               />
               <div className="mt-1 flex justify-between text-[9.5px]" style={{ color: 'var(--muted)' }}>
-                <span>−12</span>
-                <span>0</span>
-                <span>+12</span>
+                <span dir="ltr">−12</span>
+                <span dir="ltr">0</span>
+                <span dir="ltr">+12</span>
               </div>
             </div>
           </div>
